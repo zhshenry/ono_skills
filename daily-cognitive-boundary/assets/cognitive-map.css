@@ -1,0 +1,234 @@
+/* 认知地图 · 仅匹配白板中的 cmap- 卡片。 */
+.canvas-node .callout[data-callout^="cmap-"]         { --callout-icon: lucide-book-open; }
+.canvas-node .callout[data-callout="cmap-hub"]       { --callout-icon: lucide-compass; }
+.canvas-node .callout[data-callout="cmap-decision"]  { --callout-icon: lucide-git-fork; }
+.canvas-node .callout[data-callout="cmap-sample"]    { --callout-icon: lucide-eye; }
+.canvas-node .callout[data-callout="cmap-practice"]  { --callout-icon: lucide-layers; }
+.canvas-node .callout[data-callout="cmap-threshold"] { --callout-icon: lucide-sliders-horizontal; }
+.canvas-node .callout[data-callout="cmap-length"]    { --callout-icon: lucide-hourglass; }
+.canvas-node .callout[data-callout="cmap-contrast"]  { --callout-icon: lucide-columns-2; }
+.canvas-node .callout[data-callout="cmap-ice"]       { --callout-icon: lucide-snowflake; }
+.canvas-node .callout[data-callout="cmap-bus"]       { --callout-icon: lucide-bus; }
+.canvas-node .callout[data-callout="cmap-art"]       { --callout-icon: lucide-palette; }
+.canvas-node .callout[data-callout="cmap-metric"]    { --callout-icon: lucide-search-check; }
+.canvas-node .callout[data-callout="cmap-survey"]    { --callout-icon: lucide-clipboard-list; }
+.canvas-node .callout[data-callout="cmap-timer"]     { --callout-icon: lucide-timer; }
+.canvas-node .callout[data-callout="cmap-clients"]   { --callout-icon: lucide-users; }
+.canvas-node .callout[data-callout="cmap-prose"]     { --callout-icon: lucide-feather; }
+.canvas-node .callout[data-callout="cmap-ledger"]    { --callout-icon: lucide-receipt; }
+.canvas-node .callout[data-callout="cmap-temp"]     { --callout-icon: lucide-thermometer; }
+.canvas-node .callout[data-callout="cmap-water"]    { --callout-icon: lucide-droplet; }
+.canvas-node .callout[data-callout="cmap-speed"]    { --callout-icon: lucide-gauge; }
+
+.canvas-node:not(.is-editing):has(.callout[data-callout^="cmap-"]) {
+  --ink: color-mix(in srgb, var(--canvas-color) 78%, var(--text-normal));
+  --paper: var(--background-primary);
+  --line: color-mix(in srgb, var(--canvas-color) 22%, var(--background-secondary));
+  --map-title: var(--text-normal);
+  --map-caption: var(--text-muted);
+  --tile: color-mix(in srgb, var(--canvas-color) 10%, var(--paper));
+  --map-shadow: 0 3px 9px #17284c0a, 0 1px 2px #17284c0a;
+
+  &:has([data-callout="cmap-hub"]) {
+    --paper: #243451;
+    --ink: #c1dcff;
+    --tile: #ffffff17;
+    --line: #243451;
+    --map-title: #fff;
+    --map-caption: #d0def3;
+  }
+
+  &:has([data-callout-metadata*="main"]) {
+    --paper: color-mix(in srgb, var(--canvas-color) 7%, var(--background-primary));
+    --tile: var(--canvas-color);
+    --ink: white;
+    --map-title: color-mix(in srgb, var(--canvas-color) 65%, var(--text-normal));
+    --map-caption: color-mix(in srgb, var(--text-normal) 75%, var(--canvas-color));
+  }
+
+  .canvas-node-container {
+    contain: none;
+    border: 0;
+    border-radius: 15px;
+    box-shadow: none;
+    background: transparent;
+  }
+  .canvas-node-container, .canvas-node-content, .markdown-preview-view {
+    overflow: visible !important;
+  }
+  .canvas-node-content { background: none; }
+  .markdown-preview-view { padding: 0; }
+  .markdown-preview-sizer { min-height: 0 !important; padding: 0 !important; }
+
+  .callout {
+    position: absolute;
+    inset: 0 0 auto;
+    display: grid;
+    grid-template: 88px / 100%;
+    overflow: visible;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    box-shadow: var(--map-shadow);
+    background: var(--paper);
+    color: var(--map-title);
+    font-size: 15px;
+    line-height: 1.65;
+    transition: box-shadow 140ms, border-color 140ms;
+  }
+  .callout-title {
+    grid-area: 1 / 1;
+    height: 49px;
+    padding: 0 12px 0 70px;
+    align-items: end;
+    color: var(--map-title);
+    font-size: 19px;
+    font-weight: 650;
+    line-height: 1.5;
+  }
+  .callout-icon {
+    position: absolute;
+    top: 24px;
+    left: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--tile);
+    color: var(--ink);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .callout-icon svg { width: 22px; height: 22px; color: inherit; margin: 0; }
+  /* 右侧标签可直接点，左侧保留白板原生拖动手势。 */
+  &:has(.callout-title-inner a) .canvas-node-content-blocker { width: calc(100% - 94px); }
+  .callout-title-inner .internal-link {
+    position: absolute;
+    top: 23px;
+    right: 12px;
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--canvas-color) 72%, var(--text-normal));
+    background: color-mix(in srgb, var(--canvas-color) 10%, var(--background-primary));
+  }
+  .callout-content { display: contents; }
+  .callout-content .internal-embed, .callout-content .internal-embed :is(.markdown-embed-content, .markdown-preview-view, .markdown-preview-sizer, .el-p, p) {
+    display: block;
+    min-height: 20px !important;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+  }
+  .callout-content .internal-embed :is(.markdown-embed-link, .embed-title, .mod-header) { display: none; }
+  .callout-content > p { margin: 0; }
+  .callout-content > p:first-child {
+    position: absolute;
+    inset: 49px 0 auto;
+    height: 39px;
+    padding: 1px 0 0 70px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--map-caption);
+  }
+  /* 保留块引用的布局尺寸，让 Obsidian 在首次悬停前渲染摘录。 */
+  .callout-content > p:not(:first-child) {
+    position: absolute;
+    inset: 0 0 auto;
+    visibility: hidden;
+  }
+  .callout-content > p:last-child { white-space: nowrap; font-size: 13px; }
+  .internal-link { color: #a9dbff; font-weight: 550; text-decoration: none; }
+  .internal-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* 同一原理下的案例并排，问题随气泡显示，笔记链接始终可点。 */
+  &:has([data-callout-metadata^="up-case"]) {
+    .canvas-node-content-blocker { width: 100%; height: 57px; }
+    .callout-title { height: 56px; padding: 0; justify-content: center; font-size: 15px; }
+    .callout-icon { top: 5px; left: calc(50% - 14px); width: 28px; height: 28px; border-radius: 9px; }
+    .callout-icon svg { width: 18px; height: 18px; }
+    .callout-title-inner .internal-link {
+      inset: 59px 7px auto;
+      padding: 2px;
+      text-align: center;
+      font-size: 11.5px;
+    }
+    .callout-content > p:first-child {
+      display: none;
+      position: static;
+      height: auto;
+      padding: 0;
+      color: #c1dcff;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 21px;
+    }
+    &:is(:hover, :has(:focus-visible)) {
+      .callout-content > p:first-child { display: block; }
+      .callout-content { position: relative; }
+      .callout-content > p:last-child { display: block; text-align: center; }
+      [data-callout-metadata$="-left"] .callout-content { left: 110px; }
+      [data-callout-metadata$="-right"] .callout-content { right: 110px; }
+      [data-callout-metadata$="-left"] .callout-content > p:last-child { text-align: left; }
+      [data-callout-metadata$="-right"] .callout-content > p:last-child { text-align: right; }
+    }
+  }
+
+  /* 问题留在原卡片上。气泡和卡片之间用带箭头的透明区域接住鼠标。 */
+  &:is(:hover, :has(:focus-visible)) {
+    z-index: 10000 !important;
+    --bubble: #23334d;
+    .callout { border-color: var(--canvas-color); }
+    .callout-content {
+      display: block;
+      grid-area: 1 / 1;
+      place-self: start center;
+      box-sizing: border-box;
+      width: 352px;
+      margin: 99px 0 0;
+      padding: 7px 15px;
+      overflow: visible;
+      border-radius: 13px;
+      background: var(--bubble);
+      box-shadow: 0 8px 22px #12244a26, 0 2px 5px #12244a12;
+      color: #f6f9ff;
+      font-size: 14px;
+      line-height: 18px;
+    }
+    .callout-content > p:not(:first-child) { position: static; display: inline; visibility: visible; }
+    .callout::after {
+      content: "";
+      position: absolute;
+      inset: 100% 0 auto;
+      height: 12px;
+      background: conic-gradient(from 135deg at 50% 3px, var(--bubble) 90deg, transparent 90deg);
+    }
+    .callout:is([data-callout-metadata*="main"], [data-callout-metadata*="up"]) {
+      .callout-content { place-self: end center; margin: 0 0 99px; }
+      &::after { inset: auto 0 100%; transform: rotate(180deg); }
+    }
+    .callout[data-callout="cmap-hub"] {
+      .callout-content { place-self: center start; margin: 0 0 0 calc(100% + 11px); }
+      &::after {
+        inset: 0 auto 0 100%;
+        width: 12px;
+        height: auto;
+        background: conic-gradient(from 45deg at 3px 50%, var(--bubble) 90deg, transparent 90deg);
+      }
+    }
+  }
+}
+
+.canvas:has([data-callout^="cmap-"]) .canvas-path-label {
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 2px 8px;
+}

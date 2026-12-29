@@ -4,6 +4,8 @@
 
 卡兹克的提示词借用了「最近发展区」的思路，让 AI 从你已经理解的内容出发，每天选择一个借助少量提示就有机会想明白的新原理。这个 Skill 把学习过程延伸到 Obsidian，帮你把文章、重点、案例和答题反馈连起来，供以后复习和选题。
 
+[首次配置](#安装和首次使用) · [定时运行](references/定时任务配置.md) · [维护规则](SKILL.md)
+
 ## 从一个问题开始
 
 假设今天的问题是「室温降到 20°C 时，为什么设在 22°C 的暖气会启动？」
@@ -12,7 +14,31 @@
 
 ![虚构示例。左侧是负反馈重点笔记，右侧是认知地图。室温调节、浮球水箱和定速巡航并列，悬停时显示室温调节的摘录。](./assets/learning-map-demo.png)
 
-*效果演示截图，使用虚构数据在浏览器中渲染。右侧的悬浮气泡需要额外的 CSS 样式，当前仓库未附带该样式。*
+*使用虚构数据在浏览器中渲染的效果图。包内附带[悬浮卡片样式](assets/cognitive-map.css)。空库最初只有一个索引入口，首篇文章归档后才会出现知识卡片。*
+
+## 安装和首次使用
+
+需要可访问本机文件的 Codex、桌面版 Obsidian 和联网查证能力。Windows 和 macOS 使用同一套文件。初始化脚本使用 Python 3.9+ 标准库，无需安装依赖。没有 Python 时 Codex 可按[初始化指南](references/初始化指南.md)直接创建文件。
+
+**第一步，安装整个文件夹。** [下载仓库 ZIP](https://github.com/zhshenry/ono_skills/archive/refs/heads/main.zip)，解压后只取 `daily-cognitive-boundary` 文件夹，复制到 [Codex 个人技能目录](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex)。检查下面的路径，避免多嵌套一层。已有同名技能时先比较文件，保留自己的定制。
+
+| 系统 | 安装后应存在的文件 |
+| --- | --- |
+| Windows | `%USERPROFILE%\.agents\skills\daily-cognitive-boundary\SKILL.md` |
+| macOS | `~/.agents/skills/daily-cognitive-boundary/SKILL.md` |
+
+**第二步，选好本机文件夹。** 可以用新的空文件夹，也可以用现有 Obsidian 库的根目录。请避开代码仓库和云盘同步目录。在 Codex 中以它为工作目录打开一个新对话，发送下方指令。兴趣示例可以替换。
+
+```text
+$daily-cognitive-boundary 帮我初始化每日认知边界学习系统，使用当前本机目录。
+我熟悉摄影，想接触自然科学。初始化后请生成第一篇文章，先不设定时任务。
+```
+
+想先看会改什么？发送 `$daily-cognitive-boundary 只预览初始化计划，不写文件。` 初始化只创建缺项。已有索引、白板、笔记和自定义样式都会保留。
+
+**第三步，在 Obsidian 阅读。** 将目标文件夹作为库打开，确认核心插件[白板](https://help.obsidian.md/plugins/canvas)已启用。打开「学习索引」并点击顶部的地图链接。悬停可看摘录，点击卡片右侧的链接可回到重点。阅读正文时可切换到阅读视图。
+
+看不到气泡？在「设置 → 外观 → CSS 代码片段」刷新并启用 `cognitive-map`。已有外观配置时，需要手动开启该项。详见 [Obsidian 样式说明](https://help.obsidian.md/snippets)。
 
 ## 一天的内容会存在哪里？
 
@@ -25,41 +51,6 @@
 
 图中的「室温调节」来自「负反馈」笔记的同名小节。例如，地图可以用 `![[负反馈#^case-room]]` 引用那一段。修改解释时，保留段落末尾的空格和 `^case-room`，就能让卡片继续显示更新后的文字。
 
-## 在 Windows 上开始使用
-
-需要能读写本地文件、联网查证公开资料的 Codex，以及一个本机 Obsidian 笔记库。建议用独立的学习库，和代码仓库分开存放。
-
-### 1. 安装 Skill
-
-下载仓库，把整个 `daily-cognitive-boundary` 文件夹复制到 [Codex 个人技能目录](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex)。在 Windows 文件资源管理器里可以输入 `%USERPROFILE%\.agents\skills`。确认目录只有一层同名文件夹。
-
-```text
-%USERPROFILE%\.agents\skills\daily-cognitive-boundary\SKILL.md
-```
-
-如果已经安装过同名的个人版本，先比较 [SKILL.md](./SKILL.md)，保留自己的路径和设置。打开新的 Codex 会话，输入 `$daily-cognitive-boundary` 检查能否选中它。
-
-### 2. 准备 Obsidian
-
-1. 用 Obsidian 在本机创建或打开「每日认知边界拓展」库。在「设置 → 核心插件」里启用 [白板（Canvas）](https://help.obsidian.md/plugins/canvas)。
-2. 在库根目录创建「每日文章」和「重点」两个文件夹，以及「学习索引」笔记和「认知地图」白板。已有同名内容就沿用。在索引顶部放入 `[[认知地图.canvas|打开认知地图]]`。
-3. 在「重点」下创建「思维模型」「方法技巧」「认知洞察」「我的思考」四个文件夹。月份目录由 Codex 归档时按需创建。
-4. 在 Codex 中打开这个库的根目录，先运行下面的只读检查。
-
-```text
-$daily-cognitive-boundary 只检查当前 Obsidian 库。列出识别到的库路径、目录、索引和白板，告诉我还缺什么，不修改文件。
-```
-
-**可选的悬浮预览**　如果你已有配套的 `cognitive-map.css`，将它放入该库的 `.obsidian/snippets/`，在「设置 → 外观 → CSS 代码片段」刷新列表并启用。详见 [Obsidian 的 CSS 代码片段说明](https://help.obsidian.md/snippets)。没有样式也能阅读 Markdown 和使用内部链接。想避免误编辑正文，可打开对应笔记并切换到阅读视图。
-
-### 3. 生成第一篇文章
-
-```text
-$daily-cognitive-boundary 执行今天的每日认知边界。我熟悉摄影，想多接触自然科学。请先查重，再选一个我能通过具体例子推出来的新原理。
-```
-
-把「摄影」和「自然科学」换成你的兴趣。新文章会先邀请你预测，再分步解释，给出可核验的来源，最后留下三道题。当天已有文章时，只核对和补齐缺项。
-
 ## 学完以后
 
 | 你想做的事 | 在 Codex 中发送 |
@@ -68,11 +59,19 @@ $daily-cognitive-boundary 执行今天的每日认知边界。我熟悉摄影，
 | 收藏 | 在笔记里用 `==高亮==` 标出原句，再发送 `$daily-cognitive-boundary 整理新增高亮，已有相同概念就补到原卡。` |
 | 保留个人观点 | `$daily-cognitive-boundary 把下面这段记入「我的思考」，保留我的原意。` 然后附上自己的话 |
 | 复查地图 | `$daily-cognitive-boundary 只检查认知地图中的断链、重复概念和缺少的案例，不改文件。` |
+| 继续学习 | `$daily-cognitive-boundary 执行今天的每日认知边界。` |
 
 ## 定时运行与隐私
 
-- 安装 Skill 不会启动定时任务。需要自动推送时，在 Codex 中另行设置本机任务，指定这个笔记库为工作目录。例如每天北京时间 10:00 执行，周五在同一次运行中额外整理全图。
-- 归档目标仅限指定的本机库。无法访问本机时，在对话中交付文章并标注待归档。恢复连接后先按日期查重，只补有原文的缺项。
-- 笔记留在本机，Codex 执行时会读取相关内容并联网查证公开资料。请把私有笔记与公开 Git 仓库分开，避免误提交文章、答题记录和个人感悟。
+想每天自动收到文章，可以在同一对话中发送以下指令。需要当前环境支持本机定时任务，安装本身不会开启推送。
 
-完整的选题、批改、归档与白板维护规则见 [SKILL.md](./SKILL.md)。
+```text
+$daily-cognitive-boundary 为当前学习库设置每天北京时间 10:00 的本机任务。
+周五在同一次运行中整理地图。已有相同任务就复用，不要重复创建。
+```
+
+- [定时任务配置](references/定时任务配置.md)包含可复制的任务正文、查重、验收和断线补档方法。
+- 文章、学习记录和笔记只在指定的本机库归档。聊天内容和为执行任务读取的相关材料仍会由 AI 服务处理。不要把密钥或不适合提供给 AI 的资料放入学习上下文。
+- 已有同日文章时只补缺。若本机不可访问，在对话中标注待归档，恢复后先查重再补齐可取回的原文。
+
+完整的选题、批改、归档与白板维护规则见 [SKILL.md](SKILL.md)。
